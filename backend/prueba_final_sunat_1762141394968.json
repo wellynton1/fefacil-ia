@@ -1,0 +1,15 @@
+{
+  "exitoso": true,
+  "factura_creada": true,
+  "xml_generado": true,
+  "firmado": true,
+  "zip_creado": true,
+  "listo_envio": true,
+  "timestamp": "2025-11-03T03:43:14.936Z",
+  "archivos_generados": [
+    "./factura_F001_00015.xml",
+    "./factura_F001_00015_FIRMADA.xml",
+    "./20123456789-01-F001-00015.zip"
+  ],
+  "errores": []
+}

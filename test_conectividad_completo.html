@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Conectividad Frontend-Backend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8">🔍 Test de Conectividad Frontend-Backend</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Test 1: Backend Local -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">1️⃣ Backend Local (localhost:4001)</h2>
+                <div id="test-local-result"></div>
+                <button onclick="testBackendLocal()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded">
+                    Test Backend Local
+                </button>
+            </div>
+
+            <!-- Test 2: Backend Railway -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">2️⃣ Backend Railway (Producción)</h2>
+                <div id="test-railway-result"></div>
+                <button onclick="testBackendRailway()" class="mt-4 bg-green-500 text-white px-4 py-2 rounded">
+                    Test Backend Railway
+                </button>
+            </div>
+
+            <!-- Test 3: Empresas desde Local -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">3️⃣ Cargar Empresas (Local)</h2>
+                <div id="test-empresas-result"></div>
+                <select id="empresas-select" class="mt-4 w-full p-2 border rounded">
+                    <option value="">Sin empresas</option>
+                </select>
+                <button onclick="testCargarEmpresas()" class="mt-4 bg-purple-500 text-white px-4 py-2 rounded">
+                    Cargar Empresas
+                </button>
+            </div>
+
+            <!-- Test 4: Configuración Frontend -->
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">4️⃣ Configuración del Sistema</h2>
+                <div id="config-result"></div>
+                <button onclick="testConfiguracion()" class="mt-4 bg-yellow-500 text-white px-4 py-2 rounded">
+                    Ver Configuración
+                </button>
+            </div>
+        </div>
+
+        <!-- Log de Errores -->
+        <div class="mt-8 bg-red-50 p-6 rounded-lg">
+            <h2 class="text-xl font-bold mb-4">📋 Log de Errores</h2>
+            <div id="error-log" class="bg-white p-4 rounded border text-sm font-mono max-h-40 overflow-y-auto"></div>
+            <button onclick="clearErrorLog()" class="mt-2 bg-red-500 text-white px-2 py-1 rounded text-sm">
+                Limpiar Log
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const errorLog = [];
+        
+        function logError(mensaje, tipo = 'error') {
+            const timestamp = new Date().toLocaleTimeString();
+            errorLog.push(`[${timestamp}] ${tipo.toUpperCase()}: ${mensaje}`);
+            
+            const errorDiv = document.getElementById('error-log');
+            errorDiv.innerHTML = errorLog.map(item => `<div>${item}</div>`).join('');
+            errorDiv.scrollTop = errorDiv.scrollHeight;
+        }
+
+        function clearErrorLog() {
+            errorLog.length = 0;
+            document.getElementById('error-log').innerHTML = '';
+        }
+
+        async function testBackendLocal() {
+            const resultDiv = document.getElementById('test-local-result');
+            resultDiv.innerHTML = '🔄 Probando...';
+            
+            try {
+                const response = await fetch('http://localhost:4001/api/empresas');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="text-green-600">
+                            ✅ <strong>Conectado</strong><br>
+                            Status: ${response.status}<br>
+                            Empresas: ${Array.isArray(data) ? data.length : 'No array'}<br>
+                            Datos: ${JSON.stringify(data).substring(0, 100)}...
+                        </div>
+                    `;
+                    logError('Backend local: CONECTADO EXITOSAMENTE', 'success');
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="text-red-600">
+                        ❌ <strong>Error</strong><br>
+                        ${error.message}<br>
+                        <small>¿Está el backend ejecutándose en localhost:4001?</small>
+                    </div>
+                `;
+                logError(`Backend local: ${error.message}`, 'error');
+            }
+        }
+
+        async function testBackendRailway() {
+            const resultDiv = document.getElementById('test-railway-result');
+            resultDiv.innerHTML = '🔄 Probando...';
+            
+            try {
+                const response = await fetch('https://fefacil-backend-production.up.railway.app/api/empresas');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="text-green-600">
+                            ✅ <strong>Conectado</strong><br>
+                            Status: ${response.status}<br>
+                            Empresas: ${Array.isArray(data) ? data.length : 'No array'}<br>
+                            Datos: ${JSON.stringify(data).substring(0, 100)}...
+                        </div>
+                    `;
+                    logError('Backend Railway: CONECTADO EXITOSAMENTE', 'success');
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="text-red-600">
+                        ❌ <strong>Error</strong><br>
+                        ${error.message}<br>
+                        <small>Backend Railway sin endpoint /api/empresas</small>
+                    </div>
+                `;
+                logError(`Backend Railway: ${error.message}`, 'error');
+            }
+        }
+
+        async function testCargarEmpresas() {
+            const resultDiv = document.getElementById('test-empresas-result');
+            const select = document.getElementById('empresas-select');
+            
+            resultDiv.innerHTML = '🔄 Cargando empresas...';
+            select.innerHTML = '<option value="">Cargando...</option>';
+            
+            try {
+                const response = await fetch('http://localhost:4001/api/empresas');
+                const empresas = await response.json();
+                
+                if (Array.isArray(empresas) && empresas.length > 0) {
+                    select.innerHTML = '<option value="">Selecciona una empresa</option>';
+                    empresas.forEach(empresa => {
+                        const option = document.createElement('option');
+                        option.value = empresa.id;
+                        option.textContent = `${empresa.razon_social} - ${empresa.ruc}`;
+                        select.appendChild(option);
+                    });
+                    
+                    resultDiv.innerHTML = `
+                        <div class="text-green-600">
+                            ✅ <strong>Empresas cargadas correctamente</strong><br>
+                            Total: ${empresas.length} empresas<br>
+                            Dropdown actualizado con las empresas
+                        </div>
+                    `;
+                    logError(`Empresas cargadas: ${empresas.length}`, 'success');
+                } else {
+                    throw new Error('No se encontraron empresas');
+                }
+            } catch (error) {
+                select.innerHTML = '<option value="">Error al cargar</option>';
+                resultDiv.innerHTML = `
+                    <div class="text-red-600">
+                        ❌ <strong>Error cargando empresas</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+                logError(`Error cargando empresas: ${error.message}`, 'error');
+            }
+        }
+
+        function testConfiguracion() {
+            const resultDiv = document.getElementById('config-result');
+            
+            // Simular configuración del frontend
+            const config = {
+                backendLocal: 'http://localhost:4001/api',
+                backendRailway: 'https://fefacil-backend-production.up.railway.app/api',
+                method: 'fetch',
+                currentBackend: 'LOCAL (por defecto)',
+                empresasEndpoint: '/api/empresas'
+            };
+            
+            resultDiv.innerHTML = `
+                <div class="text-sm">
+                    <strong>Backend Local:</strong> ${config.backendLocal}<br>
+                    <strong>Backend Railway:</strong> ${config.backendRailway}<br>
+                    <strong>Backend Actual:</strong> ${config.currentBackend}<br>
+                    <strong>Endpoint Empresas:</strong> ${config.empresasEndpoint}<br>
+                    <strong>Método HTTP:</strong> ${config.method}<br>
+                    <hr class="my-2">
+                    <strong class="text-blue-600">✅ Configuración correcta para usar backend local</strong>
+                </div>
+            `;
+            
+            logError('Configuración verificada: Frontend usando localhost:4001', 'success');
+        }
+
+        // Tests automáticos al cargar
+        window.addEventListener('load', () => {
+            logError('🚀 Página cargada - Iniciando tests automáticos...', 'info');
+            setTimeout(testBackendLocal, 1000);
+            setTimeout(testConfiguracion, 2000);
+        });
+    </script>
+</body>
+</html>

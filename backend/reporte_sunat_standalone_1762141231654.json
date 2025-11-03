@@ -1,0 +1,34 @@
+{
+  "configuracion": {
+    "ambiente": "beta",
+    "ruc": "20123456789",
+    "usuario": "MODDATOS",
+    "clave": "moddatos",
+    "url_beta": "https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService",
+    "cert_path": "./certificados/certificado.pem",
+    "cert_key_path": "./certificados/clave_privada.pem",
+    "valida": true
+  },
+  "certificados": {
+    "certificado_existe": true,
+    "clave_existe": true,
+    "formato_valido": true,
+    "longitud_certificado": 1359,
+    "longitud_clave": 1708,
+    "info": {
+      "subject": "No encontrado",
+      "issuer": "No encontrado"
+    }
+  },
+  "generacion_xml": true,
+  "firma_digital": true,
+  "servicios_existentes": {
+    "sunatService.js": true,
+    "generadorXML.js": true,
+    "firmaDigital.js": true,
+    "documentosController.js": false
+  },
+  "exito": false,
+  "errores": [],
+  "timestamp": "2025-11-03T03:40:31.629Z"
+}

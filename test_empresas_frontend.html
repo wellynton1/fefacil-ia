@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Carga de Empresas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js" crossorigin="anonymous" />
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Test Carga de Empresas</h1>
+        
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-xl font-bold mb-6">Formulario de Registro (Simulado)</h2>
+            
+            <div id="error-container" class="hidden">
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4" id="error-message">
+                </div>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Nombre Completo
+                    </label>
+                    <input type="text" name="nombre_completo" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg" 
+                           placeholder="Juan Pérez García">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Email
+                    </label>
+                    <input type="email" name="email" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg" 
+                           placeholder="tu@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Empresa
+                    </label>
+                    <select name="empresa_id" id="empresa-select" 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <option value="">Cargando empresas...</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Contraseña
+                    </label>
+                    <input type="password" name="password" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg" 
+                           placeholder="••••••••">
+                </div>
+                
+                <button id="test-button" 
+                        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                    Test Cargar Empresas
+                </button>
+            </div>
+            
+            <div id="resultado" class="mt-6 hidden">
+                <h3 class="font-bold mb-2">Resultado:</h3>
+                <pre id="resultado-content" class="bg-gray-100 p-2 rounded text-sm overflow-auto"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:4001/api';
+        
+        document.getElementById('test-button').addEventListener('click', async () => {
+            const resultado = document.getElementById('resultado');
+            const resultadoContent = document.getElementById('resultado-content');
+            const empresaSelect = document.getElementById('empresa-select');
+            const errorContainer = document.getElementById('error-container');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Ocultar elementos previos
+            resultado.classList.add('hidden');
+            errorContainer.classList.add('hidden');
+            empresaSelect.innerHTML = '<option value="">Cargando empresas...</option>';
+            
+            try {
+                console.log('🔄 Cargando empresas desde:', `${API_BASE_URL}/empresas`);
+                
+                const response = await fetch(`${API_BASE_URL}/empresas`);
+                console.log('📊 Response status:', response.status);
+                console.log('📊 Response headers:', response.headers);
+                
+                const empresas = await response.json();
+                console.log('📊 Empresas obtenidas:', empresas);
+                
+                if (!Array.isArray(empresas)) {
+                    throw new Error('La respuesta no es un array');
+                }
+                
+                // Limpiar select
+                empresaSelect.innerHTML = '<option value="">Selecciona una empresa</option>';
+                
+                if (empresas.length === 0) {
+                    empresaSelect.innerHTML = '<option value="">No hay empresas disponibles</option>';
+                    throw new Error('No se encontraron empresas en el sistema');
+                }
+                
+                // Agregar empresas al select
+                empresas.forEach(empresa => {
+                    const option = document.createElement('option');
+                    option.value = empresa.id;
+                    option.textContent = `${empresa.razon_social} - ${empresa.ruc}`;
+                    empresaSelect.appendChild(option);
+                });
+                
+                // Mostrar resultado exitoso
+                resultadoContent.textContent = JSON.stringify({
+                    status: 'SUCCESS',
+                    message: `Se cargaron ${empresas.length} empresas correctamente`,
+                    empresas: empresas.map(e => ({
+                        id: e.id,
+                        razon_social: e.razon_social,
+                        ruc: e.ruc
+                    }))
+                }, null, 2);
+                
+                resultado.classList.remove('hidden');
+                
+            } catch (error) {
+                console.error('❌ Error al cargar empresas:', error);
+                
+                // Mostrar error
+                errorMessage.textContent = `Error al cargar empresas: ${error.message}`;
+                errorContainer.classList.remove('hidden');
+                
+                // Actualizar select
+                empresaSelect.innerHTML = '<option value="">Error al cargar empresas</option>';
+            }
+        });
+        
+        // Auto-test al cargar la página
+        window.addEventListener('load', () => {
+            console.log('🚀 Página cargada, iniciando auto-test...');
+            document.getElementById('test-button').click();
+        });
+    </script>
+</body>
+</html>

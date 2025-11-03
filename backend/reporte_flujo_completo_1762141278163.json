@@ -1,0 +1,21 @@
+{
+  "flujo_completo": true,
+  "servicios_disponibles": {
+    "src/services/sunatService.js": true,
+    "src/services/generadorXML.js": true,
+    "src/services/firmaDigital.js": true,
+    "src/controllers/documentosController.js": true,
+    "controller_generarFactura": true,
+    "controller_generarXML": true,
+    "controller_firmarDocumento": true,
+    "controller_enviarASUNAT": true,
+    "controller_procesarCDR": true
+  },
+  "configuracion_completa": true,
+  "xml_generado": false,
+  "firma_aplicada": false,
+  "zip_creado": false,
+  "envio_disponible": false,
+  "errores": [],
+  "timestamp": "2025-11-03T03:41:18.149Z"
+}

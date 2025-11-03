@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" 
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" 
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+         xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+  
+  <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+  <cbc:CustomizationID>2.0: Factura</cbc:CustomizationID>
+  <cbc:ID>F001-00015</cbc:ID>
+  <cbc:IssueDate>2025-11-03</cbc:IssueDate>
+  <cbc:IssueTime>10:30:00</cbc:IssueTime>
+  <cbc:InvoiceTypeCode>01</cbc:InvoiceTypeCode>
+  <cbc:Note languageID="es">MIL CIENTO CUARENTA Y CUATRO CON 60/100 SOLES</cbc:Note>
+  <cbc:DocumentCurrencyCode>PEN</cbc:DocumentCurrencyCode>
+  
+  <cac:OrderReference>
+    <cbc:ID>ORD-F00100015</cbc:ID>
+  </cac:OrderReference>
+  
+  <cac:AccountingSupplierParty>
+    <cbc:AdditionalAccountID>1</cbc:AdditionalAccountID>
+    <cac:Party>
+      <cac:PartyName>
+        <cbc:Name>FEFACIL IA</cbc:Name>
+      </cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:ID>150101</cbc:ID>
+        <cbc:StreetName>AV. PRINCIPAL 123</cbc:StreetName>
+        <cbc:CitySubdivisionName>Urbanizacion</cbc:CitySubdivisionName>
+        <cbc:CityName>Lima</cbc:CityName>
+        <cbc:CountrySubentity>Lima</cbc:CountrySubentity>
+        <cbc:District>Lima</cbc:District>
+        <cac:Country>
+          <cbc:IdentificationCode>PE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>FEFACIL IA SOLUTIONS S.A.C.</cbc:RegistrationName>
+        <cbc:CompanyID>620123456789</cbc:CompanyID>
+        <cac:RegistrationAddress>
+          <cbc:ID>150101</cbc:ID>
+          <cbc:StreetName>AV. PRINCIPAL 123</cbc:StreetName>
+          <cbc:CityName>Lima</cbc:CityName>
+          <cbc:CountrySubentity>Lima</cbc:CountrySubentity>
+          <cbc:District>Lima</cbc:District>
+          <cac:Country>
+            <cbc:IdentificationCode>PE</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:RegistrationAddress>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Contacto Comercial</cbc:Name>
+        <cbc:Telephone>+51123456789</cbc:Telephone>
+        <cbc:ElectronicMail>contacto@fefacil.ai</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  
+  <cac:AccountingCustomerParty>
+    <cbc:AdditionalAccountID>1</cbc:AdditionalAccountID>
+    <cac:Party>
+      <cac:PostalAddress>
+        <cbc:ID>150101</cbc:ID>
+        <cbc:StreetName>AV. CLIENTE 456</cbc:StreetName>
+        <cbc:CityName>Lima</cbc:CityName>
+        <cac:Country>
+          <cbc:IdentificationCode>PE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>EMPRESA CLIENTE S.A.C.</cbc:RegistrationName>
+        <cbc:CompanyID>620478130574</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Departamento de Compras</cbc:Name>
+        <cbc:Telephone>+51987654321</cbc:Telephone>
+        <cbc:ElectronicMail>cliente@empresa.com</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  
+  <cac:PaymentTerms>
+    <cbc:Note>Contado</cbc:Note>
+  </cac:PaymentTerms>
+  
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="PEN">174.60</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="PEN">970.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="PEN">174.60</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>18</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>1000</cbc:ID>
+          <cbc:Name>IGV</cbc:Name>
+          <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="PEN">970.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="PEN">970.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="PEN">1144.60</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="PEN">1144.60</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  
+  
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="NIU">1.000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="PEN">850.00</cbc:LineExtensionAmount>
+    <cac:PricingReference>
+      <cac:AlternativeConditionPrice>
+        <cbc:PriceAmount currencyID="PEN">1003.00</cbc:PriceAmount>
+        <cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+      </cac:AlternativeConditionPrice>
+    </cac:PricingReference>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="PEN">153.00</cbc:TaxAmount>
+      <cac:TaxSubtotal>
+        <cbc:TaxableAmount currencyID="PEN">850.00</cbc:TaxableAmount>
+        <cbc:TaxAmount currencyID="PEN">153.00</cbc:TaxAmount>
+        <cac:TaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>18</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>1000</cbc:ID>
+            <cbc:Name>IGV</cbc:Name>
+            <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+          </cac:TaxScheme>
+        </cac:TaxCategory>
+      </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:Item>
+      <cbc:Description>Licencia Software FEFACIL IA - Facturación Electrónica</cbc:Description>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="UNSPSC">81112200</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="PEN">850.00</cbc:PriceAmount>
+      <cbc:BaseQuantity unitCode="NIU">1.000</cbc:BaseQuantity>
+    </cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="NIU">1.000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="PEN">120.00</cbc:LineExtensionAmount>
+    <cac:PricingReference>
+      <cac:AlternativeConditionPrice>
+        <cbc:PriceAmount currencyID="PEN">141.60</cbc:PriceAmount>
+        <cbc:PriceTypeCode>01</cbc:PriceTypeCode>
+      </cac:AlternativeConditionPrice>
+    </cac:PricingReference>
+    <cac:TaxTotal>
+      <cbc:TaxAmount currencyID="PEN">21.60</cbc:TaxAmount>
+      <cac:TaxSubtotal>
+        <cbc:TaxableAmount currencyID="PEN">120.00</cbc:TaxableAmount>
+        <cbc:TaxAmount currencyID="PEN">21.60</cbc:TaxAmount>
+        <cac:TaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>18</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>1000</cbc:ID>
+            <cbc:Name>IGV</cbc:Name>
+            <cbc:TaxTypeCode>VAT</cbc:TaxTypeCode>
+          </cac:TaxScheme>
+        </cac:TaxCategory>
+      </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:Item>
+      <cbc:Description>Soporte Técnico Mensual - Sistema SUNAT</cbc:Description>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="UNSPSC">81112200</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="PEN">120.00</cbc:PriceAmount>
+      <cbc:BaseQuantity unitCode="NIU">1.000</cbc:BaseQuantity>
+    </cac:Price>
+  </cac:InvoiceLine>
+  
+</Invoice>

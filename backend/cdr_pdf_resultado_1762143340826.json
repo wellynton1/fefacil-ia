@@ -1,0 +1,37 @@
+{
+  "exitoso": true,
+  "cdr_xml_descargado": true,
+  "pdf_generado": true,
+  "timestamp": "2025-11-03T04:15:40.780Z",
+  "archivos_generados": [
+    "output/cdr/CDR_F001-00015_ORIGINAL.xml",
+    "output/pdf/CDR_F001-00015.html",
+    "output/pdf/CDR_F001-00015.json"
+  ],
+  "errores": [],
+  "datos_cdr": {
+    "estado": "ACEPTADO",
+    "codigo": "0",
+    "descripcion": "PROCESADO OK",
+    "hash": "9Y6W8HFYTJ1762143340798",
+    "pdf_data": {
+      "fecha_descarga": "2025-11-03T04:15:40.799Z",
+      "codigo_barras": "GEN1762143340799",
+      "qr_code": "20123456789|01|F001|00015|0|1144.60|PEN|9Y6W8HFYTJ1762143340798",
+      "emisor": {
+        "ruc": "20123456789",
+        "razon_social": "EMPRESA DEMO S.A.C.",
+        "direccion": "AV. DEMO 123, LIMA, LIMA",
+        "telefono": "01-123-4567"
+      },
+      "documento": {
+        "tipo": "FACTURA",
+        "serie": "F001",
+        "correlativo": "00015",
+        "fecha_emision": "2025-11-03",
+        "moneda": "PEN",
+        "total": "1144.60"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2025-11-03T05-11-41-288Z",
+  "endpoint": "https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-beta/billService",
+  "usuario": "20123456789MODDATOS",
+  "metodo": "POST SOAP",
+  "certificados": {
+    "archivo": "certificado-prueba-llama.pfx",
+    "password": "12345678"
+  },
+  "archivos_enviados": [
+    "20123456789-01-F001-00015.zip"
+  ],
+  "metadatos": "2025-11-03T05:11:41.295Z"
+}

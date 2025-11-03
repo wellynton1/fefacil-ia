@@ -1,0 +1,21 @@
+CREATE TABLE detalle_documentos (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    documento_id UUID REFERENCES documentos(id) ON DELETE CASCADE,
+    numero_orden INTEGER NOT NULL,
+    codigo_producto VARCHAR(50),
+    codigo_producto_sunat VARCHAR(10),
+    descripcion TEXT NOT NULL,
+    unidad_medida VARCHAR(10) NOT NULL,
+    cantidad DECIMAL(12,2) NOT NULL,
+    valor_unitario DECIMAL(12,6) NOT NULL,
+    precio_unitario DECIMAL(12,6) NOT NULL,
+    tipo_afectacion_igv VARCHAR(2) NOT NULL,
+    total_igv DECIMAL(12,2) NOT NULL,
+    porcentaje_igv DECIMAL(5,2) DEFAULT 18.00,
+    total_isc DECIMAL(12,2) DEFAULT 0,
+    porcentaje_isc DECIMAL(5,2) DEFAULT 0,
+    descuento DECIMAL(12,2) DEFAULT 0,
+    total_impuestos DECIMAL(12,2) NOT NULL,
+    valor_venta DECIMAL(12,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+);

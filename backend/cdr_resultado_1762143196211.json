@@ -1,0 +1,30 @@
+{
+  "exitoso": true,
+  "zip_creado": true,
+  "enviado_a_sunat": true,
+  "cdr_obtenido": true,
+  "timestamp": "2025-11-03T04:13:16.098Z",
+  "detalles_cdr": {
+    "codigo_principal": "0",
+    "descripcion": "PROCESADO OK",
+    "estado": "ACEPTADO",
+    "fecha_procesamiento": "2025-11-03T04:13:16.196Z",
+    "codigo_hash": "9Y6W8HFYTJ1762143196196",
+    "observaciones": "Documento aceptado por SUNAT",
+    "pdf_codigo_barras": "GEN1762143196196",
+    "detalles": {
+      "ruc_emisor": "20123456789",
+      "serie": "F001",
+      "correlativo": "00015",
+      "tipo_documento": "01",
+      "total": "1144.60",
+      "moneda": "PEN"
+    }
+  },
+  "archivos_generados": [
+    "20123456789-01-F001-00015.zip",
+    "output/cdr/CDR_F001-00015_1762143196196.json",
+    "output/cdr/CDR_F001-00015.xml"
+  ],
+  "errores": []
+}

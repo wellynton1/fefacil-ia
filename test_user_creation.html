@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Creación de Usuario FEFACIL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #f5c6cb;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px solid #dee2e6;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test - Creación de Usuario FEFACIL</h1>
+        <p>Esta página prueba la funcionalidad de creación de usuarios del backend corregido.</p>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" value="test@fefacil.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" value="TestPassword123!" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombre_completo">Nombre Completo:</label>
+                <input type="text" id="nombre_completo" value="Juan Pérez García" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="empresa_id">ID Empresa:</label>
+                <input type="text" id="empresa_id" value="test-empresa-123" required>
+            </div>
+            
+            <button type="button" onclick="testRegister()">📝 Probar Registro</button>
+            <button type="button" onclick="testLogin()">🔐 Probar Login</button>
+            <button type="button" onclick="clearResults()">🗑️ Limpiar</button>
+        </form>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:4001/api';
+
+        function showResult(title, content, isError = false) {
+            const resultsDiv = document.getElementById('results');
+            const className = isError ? 'error' : 'success';
+            resultsDiv.innerHTML = `
+                <h3>${title}</h3>
+                <div class="${className}">
+                    ${content}
+                </div>
+                <div class="result">${JSON.stringify(content, null, 2)}</div>
+            `;
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function testRegister() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const nombre_completo = document.getElementById('nombre_completo').value;
+            const empresa_id = document.getElementById('empresa_id').value;
+
+            try {
+                console.log('🚀 Iniciando prueba de registro...');
+                
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        nombre_completo,
+                        empresa_id
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showResult('✅ Registro Exitoso', data);
+                    console.log('✅ Registro exitoso:', data);
+                } else {
+                    showResult('❌ Error en Registro', data, true);
+                    console.error('❌ Error en registro:', data);
+                }
+
+            } catch (error) {
+                const errorMessage = `Error de conexión: ${error.message}`;
+                showResult('❌ Error de Conexión', errorMessage, true);
+                console.error('❌ Error de conexión:', error);
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                console.log('🚀 Iniciando prueba de login...');
+                
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showResult('✅ Login Exitoso', data);
+                    console.log('✅ Login exitoso:', data);
+                } else {
+                    showResult('❌ Error en Login', data, true);
+                    console.error('❌ Error en login:', data);
+                }
+
+            } catch (error) {
+                const errorMessage = `Error de conexión: ${error.message}`;
+                showResult('❌ Error de Conexión', errorMessage, true);
+                console.error('❌ Error de conexión:', error);
+            }
+        }
+
+        // Auto-ejecutar test al cargar la página
+        window.addEventListener('load', () => {
+            console.log('📄 Página de prueba cargada');
+            console.log('🔗 Backend URL:', API_BASE);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "exitoso": true,
+  "zip_enviado": true,
+  "zip_respuesta_recibido": true,
+  "cdr_extraido": true,
+  "timestamp": "2025-11-03T04:22:44.610Z",
+  "archivos_generados": [
+    "output/respuestas_sunat/metadatos/respuesta_1762143764634.json",
+    "output/respuestas_sunat/cdrs/CDR-20123456789-F001-00015.xml",
+    "output/respuestas_sunat/cdrs/CDR-20123456789-F001-00015.json"
+  ],
+  "errores": [],
+  "zip_respuesta_info": {
+    "filename": "R-20123456789-F001-00015.zip",
+    "cdr_filename": "CDR-20123456789-F001-00015.xml",
+    "cdr_content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Header/>\n  <soap:Body>\n    <StatusResponse>\n      <Status>\n        <StatusCode>0</StatusCode>\n        <StatusMessage>PROCESADO OK</StatusMessage>\n        <ReferenceId>1762143764618</ReferenceId>\n        <Date>2025-11-03T04:22:44.618Z</Date>\n      </Status>\n      <Document>\n        <Cdr>\n          <MainCode>0</MainCode>\n          <Description>PROCESADO OK</Description>\n          <Envelope>\n            <AcknowledgmentReceiptCode>0</AcknowledgmentReceiptCode>\n            <AcknowledgmentReceiptDescription>PROCESADO OK</AcknowledgmentReceiptDescription>\n            <ReferenceId>1762143764618</ReferenceId>\n            <Document>\n              <Ruc>20123456789</Ruc>\n              <DocumentType>01</DocumentType>\n              <Series>F001</Series>\n              <Correlation>00015</Correlation>\n            </Document>\n          </Envelope>\n        </Cdr>\n      </Document>\n    </StatusResponse>\n  </soap:Body>\n</soap:Envelope>",
+    "size": 1571,
+    "received_at": "2025-11-03T04:22:44.618Z",
+    "reference_id": "1762143764618"
+  },
+  "cdr_contenido": {
+    "filename": "CDR-20123456789-F001-00015.xml",
+    "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Header/>\n  <soap:Body>\n    <StatusResponse>\n      <Status>\n        <StatusCode>0</StatusCode>\n        <StatusMessage>PROCESADO OK</StatusMessage>\n        <ReferenceId>1762143764618</ReferenceId>\n        <Date>2025-11-03T04:22:44.618Z</Date>\n      </Status>\n      <Document>\n        <Cdr>\n          <MainCode>0</MainCode>\n          <Description>PROCESADO OK</Description>\n          <Envelope>\n            <AcknowledgmentReceiptCode>0</AcknowledgmentReceiptCode>\n            <AcknowledgmentReceiptDescription>PROCESADO OK</AcknowledgmentReceiptDescription>\n            <ReferenceId>1762143764618</ReferenceId>\n            <Document>\n              <Ruc>20123456789</Ruc>\n              <DocumentType>01</DocumentType>\n              <Series>F001</Series>\n              <Correlation>00015</Correlation>\n            </Document>\n          </Envelope>\n        </Cdr>\n      </Document>\n    </StatusResponse>\n  </soap:Body>\n</soap:Envelope>",
+    "datos": {
+      "status_code": "0",
+      "status_message": "PROCESADO OK",
+      "reference_id": "1762143764618",
+      "documento": {
+        "ruc": "20123456789",
+        "serie": "F001",
+        "correlativo": "00015",
+        "tipo_documento": "01"
+      },
+      "fecha_procesamiento": "2025-11-03T04:22:44.648Z",
+      "extraido_de": "ZIP respuesta SUNAT",
+      "descripcion_manual": "Constancia de Aceptación o Rechazo según Manual SUNAT",
+      "validacion": {
+        "acepta_por_sunat": true,
+        "mensaje_procesado": "PROCESADO OK"
+      }
+    }
+  },
+  "validacion_exitosa": true
+}
